@@ -2,6 +2,52 @@ import json
 from core.utils import *
 
 ## ================================================================
+# @ subtitle editor AI agent
+def get_subtitle_command_prompt(instruction, subtitle_json, view_state):
+    return f"""
+## Role
+You are a short-video subtitle editing assistant. Your goal is to improve retention while keeping subtitle timing and meaning coherent.
+
+## Current subtitles
+{json.dumps(subtitle_json, ensure_ascii=False, indent=2)}
+
+## User instruction
+{instruction}
+
+## Visible/export fields
+{json.dumps(view_state.get("fields", []), ensure_ascii=False)}
+
+## Available fields
+{json.dumps(view_state.get("available_fields", []), ensure_ascii=False)}
+
+## Available operations
+- mark_hook: mark or unmark strong lines. args: {{"idxs": [int], "value": true}}
+- reorder_rows: reorder all rows by current row indices. args: {{"new_order": [int]}}
+- edit_text: edit a visible text field. args: {{"idx": int, "field": "Source|Translation|note", "value": str}}
+- delete_rows: delete rows. args: {{"idxs": [int]}}
+- merge_rows: merge adjacent or related rows. args: {{"idxs": [int]}}
+- split_row: split one Translation into two rows. args: {{"idx": int, "at_char": int}}
+- set_visible_fields: hide or show export fields only. args: {{"fields": ["Translation"]}}
+
+## Rules
+1. Return only JSON.
+2. Do not invent row indices.
+3. For reorder_rows, include every current row index exactly once.
+4. Prefer mark_hook plus reorder_rows for hook-first requests.
+5. Preserve the user's language unless they explicitly ask for rewriting.
+6. Use set_visible_fields for field hiding/showing requests; it does not edit subtitle text.
+
+## Output schema
+{{
+  "ops": [
+    {{"action": "mark_hook", "args": {{"idxs": [0], "value": true}}}}
+  ],
+  "rationale": "Brief reason"
+}}
+""".strip()
+
+
+## ================================================================
 # @ step4_splitbymeaning.py
 def get_split_prompt(sentence, num_parts = 2, word_limit = 20):
     language = load_key("whisper.detected_language")

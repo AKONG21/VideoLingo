@@ -155,6 +155,12 @@ def align_timestamp_main():
     
     align_timestamp(df_text, df_translate, SUBTITLE_OUTPUT_CONFIGS, _OUTPUT_DIR)
     console.print(Panel("[bold green]🎉📝 Subtitles generation completed! Please check in the `output` folder 👀[/bold green]"))
+    try:
+        from core.utils.subtitle_store import build_master_if_absent
+
+        build_master_if_absent()
+    except Exception as e:
+        console.print(Panel(f"[yellow]Subtitle master was not created: {e}[/yellow]"))
 
     # for audio
     df_translate_for_audio = pd.read_excel(_5_REMERGED) # use remerged file to avoid unmatched lines when dubbing

@@ -15,9 +15,13 @@ try:
         _9_refer_audio,
         _10_gen_audio,
         _11_merge_audio,
-        _12_dub_to_vid
+        _12_dub_to_vid,
+        ai_subtitle_agent,
+        subtitle_ops
     )
+    from .export import fcpxml_exporter
     from .utils import *
+    from .utils import subtitle_store
     from .utils.onekeycleanup import cleanup
     from .utils.delete_retry_dubbing import delete_dubbing_files
 except ImportError:
@@ -43,5 +47,9 @@ __all__ = [
     '_9_refer_audio',
     '_10_gen_audio',
     '_11_merge_audio',
-    '_12_dub_to_vid'
+    '_12_dub_to_vid',
+    'ai_subtitle_agent',
+    'subtitle_ops',
+    'subtitle_store',
+    'fcpxml_exporter'
 ]

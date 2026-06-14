@@ -253,6 +253,12 @@ def main():
         st.markdown(give_star_button, unsafe_allow_html=True)
     download_video_section()
     text_processing_section()
+    try:
+        from core.st_utils.subtitle_editor_section import subtitle_editor_section
+
+        subtitle_editor_section()
+    except Exception as e:
+        st.warning(f"{t('Subtitle Editor')} error: {e}")
     audio_processing_section()
 
 
